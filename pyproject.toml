@@ -1,0 +1,32 @@
+[project]
+name = "reqcomp"
+version = "0.1.0"
+description = "Requirement context and traceability for a personal development workflow"
+readme = "README.md"
+license = "LicenseRef-MITNC-1.1"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2,<3",
+    "platformdirs>=4.3,<5",
+    "pydantic>=2.11,<3",
+    "typer>=0.16,<1",
+]
+
+[project.scripts]
+reqcomp = "reqcomp.cli:app"
+reqcomp-mcp = "reqcomp.mcp_server:main"
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10"]
+parser-spike = [
+    "docling-slim[format-docx]==2.159.2",
+    "python-docx==1.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
